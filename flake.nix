@@ -3,9 +3,9 @@
 
   inputs = {
     # Specify the source of Home Manager and Nixpkgs
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-24.11";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
     home-manager = {
-      url = "github:nix-community/home-manager/release-24.11";
+      url = "github:nix-community/home-manager/release-25.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     rust-overlay = {
@@ -37,7 +37,7 @@
       };
 
       # Function to create machine-specific configurations
-      mkHomeConfig = { system ? builtins.currentSystem, extraModules ? [ ] }:
+      mkHomeConfig = { system ? builtins.currentSystem, extraModules ? [ ], username ? "awright" }:
         home-manager.lib.homeManagerConfiguration {
           pkgs = pkgsFor system;
 
@@ -46,7 +46,7 @@
           ] ++ extraModules;
 
           extraSpecialArgs = {
-            inherit spacemacs;
+            inherit spacemacs username;
           };
         };
     in
@@ -72,8 +72,18 @@
 
         "awright-work-mbp" = mkHomeConfig {
           system = "aarch64-darwin";
+          username = "andrew.w";
           extraModules = [
             ./users/awright-cg.nix
+            ./machines/mbp-16.nix
+            ./roles/darwin-laptop.nix
+          ];
+        };
+
+        "awright-personal-mbp" = mkHomeConfig {
+          system = "aarch64-darwin";
+          extraModules = [
+            ./users/awright-personal.nix
             ./machines/mbp-16.nix
             ./roles/darwin-laptop.nix
           ];

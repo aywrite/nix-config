@@ -23,20 +23,14 @@ let
   '';
 in
 {
-  options.role = {
-    pinentryProgram = mkOption {
-      type = types.nullOr types.str;
-      default = null;
-      description = "Path to the pinentry program to use";
-      example = "\${pkgs.pinentry-mac}/bin/pinentry-mac";
-    };
-  };
+  # Note: role.pinentryProgram option is now defined in common.nix
 
   config = {
     programs.gpg = {
       enable = true;
       scdaemonSettings = {
-        reader-port = "Yubico Yubikey";
+        reader-port = "Yubico YubiKey OTP+FIDO+CCID";
+        disable-ccid = "";
       };
       settings = {
         # https://github.com/drduh/config/blob/master/gpg.conf
