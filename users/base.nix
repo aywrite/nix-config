@@ -39,7 +39,7 @@
     bottom
     #ncdu - TODO only install on linux devices
     restic
-    neofetch
+    fastfetch
 
     # Other utils
     ispell
@@ -54,7 +54,6 @@
     jq
     shellcheck
     git-crypt
-    direnv
     pre-commit
 
     # Languages
@@ -76,6 +75,16 @@
   programs.fzf = {
     enable = true;
     enableZshIntegration = true;
+  };
+
+  programs.direnv = {
+    enable = true;
+    enableZshIntegration = true;
+    nix-direnv.enable = true;
+    package = pkgs.direnv.overrideAttrs (_: {
+      doCheck = false;
+      doInstallCheck = false;
+    });
   };
 
   # Scripts in ./bin directory

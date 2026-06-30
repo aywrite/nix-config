@@ -24,7 +24,7 @@
     glab
 
     # google workspace
-    gws-cli.packages.${pkgs.system}.default
+    gws-cli.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     # ruby
     solargraph

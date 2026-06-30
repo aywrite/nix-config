@@ -30,7 +30,7 @@ let
     ipython
 
     # Package management
-    pipx
+    (pipx.overridePythonAttrs (_: { doCheck = false; }))
 
     # Documentation
     sphinx

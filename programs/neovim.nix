@@ -20,13 +20,13 @@ in
       windsurf-vim
       fzf-vim
       coc-nvim
-      fzfWrapper
+      fzf-wrapper
       vim-rooter
       vim-test
       vim-tmux-navigator
       vim-dispatch
-      fugitive
-      surround
+      vim-fugitive
+      vim-surround
       ale
       LanguageClient-neovim
       # vimwiki is interfering with tab completion in markdown files
@@ -34,7 +34,7 @@ in
       #vimwiki
       vim-gitgutter
       # --- Theme ---
-      airline
+      vim-airline
       vim-airline-themes
       vim-colors-solarized
       # --- language specific plugins ---
