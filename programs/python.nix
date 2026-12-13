@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 let
   python = pkgs.python312;
@@ -7,7 +7,8 @@ let
   # Global development tools
   globalTools = with pkgs; [
     ruff
-    uv
+    # hiPrio: some python packages in the env below ship their own bin/uv
+    (lib.hiPrio uv)
   ];
 
   # Python packages
