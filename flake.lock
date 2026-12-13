@@ -81,8 +81,7 @@
         "gws-cli": "gws-cli",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
-        "rust-overlay": "rust-overlay",
-        "spacemacs": "spacemacs"
+        "rust-overlay": "rust-overlay"
       }
     },
     "rust-overlay": {
@@ -102,23 +101,6 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "type": "github"
-      }
-    },
-    "spacemacs": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1663443599,
-        "narHash": "sha256-DEKvlFi2927oGfaxnhCWd7AYU0TD8yyaWg4I+Fx+8V0=",
-        "owner": "syl20bnr",
-        "repo": "spacemacs",
-        "rev": "491e17ba9cdcb253a3292a3049abb8767c91b9bb",
-        "type": "github"
-      },
-      "original": {
-        "owner": "syl20bnr",
-        "ref": "master",
-        "repo": "spacemacs",
         "type": "github"
       }
     },

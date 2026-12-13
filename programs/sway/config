@@ -45,9 +45,6 @@ output * bg $background fill
 workspace 6
 exec ff-personal
 
-workspace 5
-exec emacs ~/org/index.org
-
 workspace 4
 exec slack
 

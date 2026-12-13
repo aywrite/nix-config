@@ -3,7 +3,6 @@
 
 {
   imports = [
-    #../programs/emacs.nix
     ../programs/neovim.nix
     ../programs/python.nix
     ../programs/vscode.nix

@@ -12,17 +12,13 @@
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    spacemacs = {
-      url = "github:syl20bnr/spacemacs/master";
-      flake = false;
-    };
     gws-cli = {
       url = "github:googleworkspace/cli";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, rust-overlay, spacemacs, gws-cli, ... }:
+  outputs = { self, nixpkgs, home-manager, rust-overlay, gws-cli, ... }:
     let
       supportedSystems = [ "x86_64-linux" "aarch64-darwin" ];
       forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
@@ -50,7 +46,7 @@
           ] ++ extraModules;
 
           extraSpecialArgs = {
-            inherit spacemacs gws-cli username;
+            inherit gws-cli username;
           };
         };
     in

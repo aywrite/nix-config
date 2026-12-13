@@ -31,7 +31,7 @@ Pre-commit hooks run: `nixpkgs-fmt`, `shellcheck`, `check-yaml`, `check-toml`, `
 
 Configuration is composed in layers, each building on the previous:
 
-1. **`flake.nix`** — Entry point. Defines the four home configurations and their inputs (nixpkgs 25.05, home-manager 25.05, rust-overlay, spacemacs).
+1. **`flake.nix`** — Entry point. Defines the four home configurations and their inputs (nixpkgs 25.05, home-manager 25.05, rust-overlay).
 
 2. **`users/*.nix`** — Per-identity configs. Each user file (e.g., `awright-cg.nix` for work) imports a role, a machine, and `base.nix`. Sets git identity, signing keys, and identity-specific packages.
 
