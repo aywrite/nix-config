@@ -18,8 +18,8 @@
     kustomize
     minikube
     krew
+    # terraform only - opentofu comes from base.nix, which every profile imports
     terraform
-    opentofu
     sops
     glab
 
@@ -33,6 +33,17 @@
   home.sessionVariables = {
     BROWSER = "google-chrome-stable";
   };
+
+  # Work-only shell exports: 1Password references for the work vault, plus the
+  # rest of the work-only settings. Deliberately NOT in programs/shell/shell_exports -
+  # that file is shared by every role, so anything in it also lands on the
+  # personal machines.
+  #
+  # Sourced at runtime rather than read at build time because this file is the
+  # git-crypt target: a locked git-crypt file is binary, and builtins.readFile
+  # would fail unrecoverably on it. This way a clone without the key simply
+  # does not get these exports.
+  role.runtimeShellFiles = [ "$HOME/.config/nixpkgs/programs/shell/shell_exports_work" ];
 
   programs.git = {
     enable = true;

@@ -65,6 +65,17 @@
           ];
         };
 
+        # Headless x86_64 Linux: VMs, servers, containers — anything with no
+        # display. Also the target used to prove install.sh works end to end on
+        # a machine that has never seen nix; see README "Testing the bootstrap".
+        "awright-vm" = mkHomeConfig {
+          system = "x86_64-linux";
+          extraModules = [
+            ./users/awright-personal.nix
+            ./roles/headless.nix
+          ];
+        };
+
         "awright-xps13" = mkHomeConfig {
           system = "x86_64-linux";
           extraModules = [

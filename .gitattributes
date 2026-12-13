@@ -1,0 +1,16 @@
+# git-crypt: the work-only shell exports, and the homelab's SSH hosts.
+#
+# Scoped deliberately to the files named here. A broad glob would sweep in files
+# that programs/zsh.nix reads at BUILD time with builtins.readFile - a locked
+# git-crypt file is binary, readFile fails unrecoverably on it, and
+# builtins.tryEval cannot catch that. Encrypting a build-time file would make
+# the whole config unbuildable without the key.
+#
+# This file is safe to encrypt because users/awright-cg.nix pulls it in via
+# role.runtimeShellFiles, i.e. sourced at shell startup, never read by Nix.
+programs/shell/shell_exports_work filter=git-crypt diff=git-crypt
+
+# SSH hosts, addresses and names for the homelab. Used by the personal profile
+# only, and safe to encrypt for the same reason: users/awright-personal.nix
+# copies these into place at activation, and never reads them from Nix.
+programs/ssh/homelab/** filter=git-crypt diff=git-crypt

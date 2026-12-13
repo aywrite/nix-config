@@ -3,7 +3,7 @@
 
 {
   imports = [
-    ../programs/emacs.nix
+    #../programs/emacs.nix
     ../programs/neovim.nix
     ../programs/python.nix
     ../programs/vscode.nix
@@ -65,8 +65,13 @@
     # jsonnet
     jsonnet
     jsonnet-bundler
-    # terraform
+    # terraform / opentofu
     terraform-ls
+    opentofu
+
+    # Infrastructure / provisioning
+    ansible
+    _1password-cli
 
     # Need this for coc vim plugin
     nodejs

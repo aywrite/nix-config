@@ -25,7 +25,10 @@
     source-code-pro
 
     # other
-    pinentry
+    # `pinentry` (the bare attribute) was removed in nixpkgs 26.05; it must now
+    # be a specific variant. curses suits WSL, where GPG prompts land in the
+    # terminal rather than a graphical dialog.
+    pinentry-curses
     yubikey-personalization
   ];
   # TODO move this to user?
