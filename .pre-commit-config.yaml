@@ -7,7 +7,12 @@ repos:
     -   id: check-json
         exclude: '.*/coc-settings\.json'
     -   id: trailing-whitespace
+        # git-crypt files are ciphertext in CI. The .conf extension makes pre-commit
+        # treat homelab.conf as text, so these hooks would rewrite the encrypted bytes.
+        exclude: '^(programs/shell/shell_exports_work|programs/ssh/homelab/)'
     -   id: end-of-file-fixer
+        # Same git-crypt exclusion as above.
+        exclude: '^(programs/shell/shell_exports_work|programs/ssh/homelab/)'
     -   id: check-merge-conflict
     -   id: check-executables-have-shebangs
     -   id: detect-private-key
