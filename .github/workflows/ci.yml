@@ -13,3 +13,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
       - uses: pre-commit/action@v3.0.0
+        env:
+          # no-commit-to-branch is a local guard. On a push to master it always fails.
+          SKIP: no-commit-to-branch
