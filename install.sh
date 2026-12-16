@@ -165,8 +165,19 @@ ACTIVATION="$(nix build --no-link --print-out-paths \
   ".#homeConfigurations.${NIX_CONFIG_TARGET}.activationPackage")"
 [ -n "$ACTIVATION" ] || die "build produced no output path"
 
+# A fresh machine already has dotfiles home-manager wants to own: every new
+# Ubuntu user gets ~/.bashrc and ~/.profile from /etc/skel. home-manager will
+# not clobber files it did not create, so the first activation stops dead:
+#
+#   Existing file '/home/awright/.bashrc' would be clobbered
+#
+# Move them aside instead (~/.bashrc.pre-nix), which is what `home-manager
+# switch -b` does; the activation script reads the extension from this
+# variable. An existing backup is never overwritten — activation fails rather
+# than destroy one — and a re-run on a configured machine has nothing to back
+# up, since those paths are home-manager's links by then.
 log "Activating..."
-"${ACTIVATION}/activate"
+HOME_MANAGER_BACKUP_EXT="${HOME_MANAGER_BACKUP_EXT:-pre-nix}" "${ACTIVATION}/activate"
 
 # ---------------------------------------------------------------------------
 # 5. Verify, rather than assume.
