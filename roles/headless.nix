@@ -37,4 +37,13 @@
     EDITOR = "nvim";
     # No TERMINAL: there is no terminal emulator to launch.
   };
+
+  # The personal user rewrites https://github.com/ to SSH, which suits a
+  # laptop with the 1Password agent. A headless box has no GitHub key, so the
+  # rewrite turns every fetch of a public repo — including `git pull` of this
+  # config before a `home-manager switch` — into an SSH auth failure. Fetch over
+  # HTTPS here; push still goes over SSH if a key is ever forwarded.
+  programs.git.settings.url = lib.mkForce {
+    "git@github.com:".pushInsteadOf = "https://github.com/";
+  };
 }
